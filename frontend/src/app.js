@@ -532,11 +532,11 @@ function renderDealsView(container) {
       ? stDeals.map(d => {
           const wPct = Math.max((d.value / Math.max(stSum, 1)) * 100, 8);
           return `
-            <button type="button" onclick="openDealDetailDrawer('${d.id}')"
+            <button aria-label="Buka detail ${escapeHtml(d.company)}: ${fmtCurrency(d.value)}, peluang ${d.prob}%, ${escapeHtml(d.owner)}" type="button" onclick="openDealDetailDrawer('${d.id}')"
               data-tooltip="${escapeHtml(`<div class='font-semibold'>${escapeHtml(d.company)}</div><div>${fmtCurrency(d.value)} · ${d.prob}% prob</div><div class='text-slate-300 text-[10.5px]'>${escapeHtml(d.owner)} · Klik untuk detail</div>`)}" onmousemove="showTooltip(event, this.dataset.tooltip)"
               onmouseleave="hideTooltip()"
               style="width:${wPct.toFixed(1)}%; background:${st.barBg};"
-              class="stage-block h-7 rounded-[5px] first:rounded-l-md last:rounded-r-md cursor-pointer focus:outline-none"></button>
+              class="stage-block h-7 rounded-[5px] first:rounded-l-md last:rounded-r-md cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"></button>
           `;
         }).join('')
       : `<div class="h-7 w-full rounded-md bg-slate-100 border border-dashed border-slate-200"></div>`;
@@ -1360,7 +1360,7 @@ function renderCompaniesView(container) {
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-slate-200/80 bg-slate-50/70 text-[11.5px] font-medium text-slate-500">
-                  <th class="pl-4 pr-2 py-2.5 w-8"><input type="checkbox" class="crm-check" onchange="toggleSelectAllPage(this.checked)" /></th>
+                  <th class="pl-4 pr-2 py-2.5 w-8"><input aria-label="Pilih semua baris di halaman ini" type="checkbox" class="crm-check" onchange="toggleSelectAllPage(this.checked)" /></th>
                   <th class="px-2 py-2.5">Company</th>
                   <th class="px-2 py-2.5">Industry</th>
                   <th class="px-2 py-2.5">Status</th>
@@ -1372,7 +1372,7 @@ function renderCompaniesView(container) {
               <tbody class="divide-y divide-slate-100">
                 ${pageRows.map(c => `
                   <tr class="crm-row ${uiState.selectedIds.has(c.id)?'row-selected':''}">
-                    <td class="pl-4 pr-2 py-2.5"><input type="checkbox" class="crm-check" ${uiState.selectedIds.has(c.id)?'checked':''} onchange="toggleRowSelection('${c.id}', this.checked)" /></td>
+                    <td class="pl-4 pr-2 py-2.5"><input aria-label="Pilih ${escapeHtml(c.name)}" type="checkbox" class="crm-check" ${uiState.selectedIds.has(c.id)?'checked':''} onchange="toggleRowSelection('${c.id}', this.checked)" /></td>
                     <td class="px-2 py-2.5">
                       <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[11px] font-bold shrink-0" style="background:${c.iconBg}">${escapeHtml(c.iconGlyph)}</div>
@@ -1502,7 +1502,7 @@ function renderContactsView(container) {
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-200/80 bg-slate-50/70 text-[11.5px] font-medium text-slate-500">
-                <th class="pl-4 pr-2 py-2.5 w-8"><input type="checkbox" class="crm-check" onchange="toggleSelectAllPage(this.checked)" /></th>
+                <th class="pl-4 pr-2 py-2.5 w-8"><input aria-label="Pilih semua baris di halaman ini" type="checkbox" class="crm-check" onchange="toggleSelectAllPage(this.checked)" /></th>
                 <th class="px-2 py-2.5">Contact</th>
                 <th class="px-2 py-2.5">Company</th>
                 <th class="px-2 py-2.5">Email &amp; Phone</th>
@@ -1516,7 +1516,7 @@ function renderContactsView(container) {
                 const mem = getMemberByName(c.owner);
                 return `
                   <tr class="crm-row ${uiState.selectedIds.has(c.id)?'row-selected':''}">
-                    <td class="pl-4 pr-2 py-2.5"><input type="checkbox" class="crm-check" ${uiState.selectedIds.has(c.id)?'checked':''} onchange="toggleRowSelection('${c.id}', this.checked)" /></td>
+                    <td class="pl-4 pr-2 py-2.5"><input aria-label="Pilih ${escapeHtml(c.name)}" type="checkbox" class="crm-check" ${uiState.selectedIds.has(c.id)?'checked':''} onchange="toggleRowSelection('${c.id}', this.checked)" /></td>
                     <td class="px-2 py-2.5">
                       <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-full bg-brand-50 text-brand-700 font-semibold text-[11px] flex items-center justify-center border border-brand-100 shrink-0">${escapeHtml(c.initials)}</div>
@@ -1610,7 +1610,7 @@ function renderTasksView(container) {
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-slate-200/80 bg-slate-50/70 text-[11.5px] font-medium text-slate-500">
-                  <th class="pl-4 pr-2 py-2.5 w-8"><input type="checkbox" class="crm-check" onchange="toggleSelectAllPage(this.checked)" /></th>
+                  <th class="pl-4 pr-2 py-2.5 w-8"><input aria-label="Pilih semua baris di halaman ini" type="checkbox" class="crm-check" onchange="toggleSelectAllPage(this.checked)" /></th>
                   <th class="px-2 py-2.5">Task</th>
                   <th class="px-2 py-2.5">Deal</th>
                   <th class="px-2 py-2.5">Priority</th>
@@ -1625,7 +1625,7 @@ function renderTasksView(container) {
                   const done = t.status === 'Completed';
                   return `
                     <tr class="crm-row ${uiState.selectedIds.has(t.id)?'row-selected':''}">
-                      <td class="pl-4 pr-2 py-2.5"><input type="checkbox" class="crm-check" ${uiState.selectedIds.has(t.id)?'checked':''} onchange="toggleRowSelection('${t.id}', this.checked)" /></td>
+                      <td class="pl-4 pr-2 py-2.5"><input aria-label="Pilih tugas ${escapeHtml(t.title)}" type="checkbox" class="crm-check" ${uiState.selectedIds.has(t.id)?'checked':''} onchange="toggleRowSelection('${t.id}', this.checked)" /></td>
                       <td class="px-2 py-2.5">
                         <button type="button" onclick="toggleTaskComplete('${t.id}')" class="flex items-center gap-2 text-left group">
                           <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 group-hover:border-brand-500'}">
