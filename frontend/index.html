@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demo interaktif CRM Heroes untuk mengelola pipeline penjualan, deal, kontak, tugas, dan forecast." />
+  <title>Heroes — Revenue &amp; Sales Pipeline CRM</title>
+  <link rel="icon" type="image/svg+xml" href="./src/assets/heroes.svg" />
+</head>
+<body class="h-screen overflow-hidden bg-white text-slate-900 select-none md:select-auto">
+
+  <noscript>Aktifkan JavaScript untuk menggunakan dashboard Heroes CRM.</noscript>
+
+  <!-- App shell -->
+  <div class="flex h-screen w-full overflow-hidden">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileSidebarBackdrop" class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-[1px] hidden lg:hidden anim-fade" onclick="closeMobileSidebar()"></div>
+
+    <!-- LEFT SIDEBAR (228px fixed desktop, independent scroll) -->
+    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-50 w-[232px] lg:static lg:z-20 flex flex-col bg-[#F8FAFC] border-r border-slate-200/80 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0 h-full">
+
+      <!-- Workspace Header Switcher -->
+      <div class="relative px-3 pt-3 pb-2 shrink-0">
+        <button id="workspaceSwitcherBtn" type="button" onclick="toggleDropdown('workspaceDropdown')" class="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-200/60 transition-colors text-left group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Custom Crisp SVG Brand Logo for Heroes -->
+            <img src="./src/assets/heroes.svg" alt="" width="28" height="28" class="rounded-lg shrink-0 shadow-sm shadow-brand-600/25" />
+            <div class="min-w-0">
+              <div class="text-[13.5px] font-bold text-slate-900 leading-tight truncate">Heroes</div>
+              <div id="workspaceSubtitle" class="text-[11px] text-slate-500 leading-tight truncate">Heroes Revenue</div>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 shrink-0"></i>
+        </button>
+
+        <!-- Workspace Switcher Dropdown -->
+        <div id="workspaceDropdown" class="hidden absolute left-3 right-3 top-[58px] z-50 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 anim-modal">
+          <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Workspace</div>
+          <button type="button" onclick="switchWorkspace('Heroes Revenue')" class="w-full flex items-center justify-between px-2.5 py-1.5 text-[12.5px] rounded-lg hover:bg-slate-50 text-slate-700 font-medium">
+            <span>Heroes Revenue</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+          </button>
+          <button type="button" onclick="switchWorkspace('Heroes EMEA')" class="w-full flex items-center justify-between px-2.5 py-1.5 text-[12.5px] rounded-lg hover:bg-slate-50 text-slate-600">
+            <span>Heroes EMEA</span>
+          </button>
+          <button type="button" onclick="switchWorkspace('Heroes APAC')" class="w-full flex items-center justify-between px-2.5 py-1.5 text-[12.5px] rounded-lg hover:bg-slate-50 text-slate-600">
+            <span>Heroes APAC</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Independent Scrollable Sidebar Body -->
+      <div class="flex-1 overflow-y-auto px-3 py-1.5 space-y-5">
+
+        <!-- Primary Navigation (6 Menus) -->
+        <nav class="space-y-0.5" aria-label="Navigasi Utama">
+          <button type="button" data-nav="inbox" onclick="navigateTo('inbox')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="inbox" class="w-4 h-4 text-slate-400 nav-icon"></i>
+              <span>Inbox</span>
+            </span>
+            <span id="badge-inbox" class="text-[11px] font-semibold text-slate-600 tabular-nums">7</span>
+          </button>
+
+          <button type="button" data-nav="deals" onclick="navigateTo('deals')" class="nav-btn nav-active w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="list-filter" class="w-4 h-4 text-brand-600 nav-icon"></i>
+              <span>Deals</span>
+            </span>
+            <span id="badge-deals" class="text-[11px] font-semibold text-slate-700 tabular-nums">22</span>
+          </button>
+
+          <button type="button" data-nav="companies" onclick="navigateTo('companies')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="building-2" class="w-4 h-4 text-slate-400 nav-icon"></i>
+              <span>Companies</span>
+            </span>
+            <span id="badge-companies" class="text-[11px] font-medium text-slate-500 tabular-nums">22</span>
+          </button>
+
+          <button type="button" data-nav="contacts" onclick="navigateTo('contacts')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="users" class="w-4 h-4 text-slate-400 nav-icon"></i>
+              <span>Contacts</span>
+            </span>
+            <span id="badge-contacts" class="text-[11px] font-medium text-slate-500 tabular-nums">36</span>
+          </button>
+
+          <button type="button" data-nav="tasks" onclick="navigateTo('tasks')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="check-square" class="w-4 h-4 text-slate-400 nav-icon"></i>
+              <span>Tasks</span>
+            </span>
+            <span id="badge-tasks" class="text-[11px] font-semibold text-slate-600 tabular-nums">11</span>
+          </button>
+
+          <button type="button" data-nav="forecast" onclick="navigateTo('forecast')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="trending-up" class="w-4 h-4 text-slate-400 nav-icon"></i>
+              <span>Forecast</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Team Pipeline Section -->
+        <div>
+          <div class="px-2.5 mb-1.5 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Team pipeline</span>
+            <button id="clearRepFilterBtn" type="button" onclick="filterBySidebarOwner('Anyone')" class="hidden text-[10px] font-medium text-brand-600 hover:underline">Reset</button>
+          </div>
+          <div id="sidebarTeamList" class="space-y-0.5"></div>
+        </div>
+
+        <!-- Saved Views Section -->
+        <div>
+          <div class="px-2.5 mb-1.5 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400">Saved views</span>
+            <button id="clearSavedViewBtn" type="button" onclick="applySavedView(null)" class="hidden text-[10px] font-medium text-brand-600 hover:underline">Clear</button>
+          </div>
+          <div id="sidebarSavedViews" class="space-y-0.5">
+            <button type="button" data-saved-view="enterprise" onclick="applySavedView('enterprise')" class="saved-view-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-colors text-left">
+              <span class="w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
+              <span class="truncate">Enterprise &gt; $100K</span>
+            </button>
+            <button type="button" data-saved-view="stalled" onclick="applySavedView('stalled')" class="saved-view-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-colors text-left">
+              <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+              <span class="truncate">Stalled 10+ days</span>
+            </button>
+            <button type="button" data-saved-view="emea" onclick="applySavedView('emea')" class="saved-view-btn w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-colors text-left">
+              <span class="w-2 h-2 rounded-full bg-accent-500 shrink-0"></span>
+              <span class="truncate">EMEA renewals</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Pinned User Profile Card -->
+      <div class="relative p-2.5 border-t border-slate-200/70 shrink-0">
+        <button id="profileMenuBtn" type="button" onclick="toggleDropdown('profileDropdown')" class="w-full flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-slate-200/90 shadow-xs hover:border-brand-300 transition-all text-left">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="currentUserAvatar" src="data:image/jpeg;base64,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" alt="Sarah Nguyen" class="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200 shrink-0" onerror="avatarFallback(this, 'SN')" />
+            <div class="min-w-0">
+              <div class="text-[12.5px] font-semibold text-slate-900 leading-tight truncate">Sarah Nguyen</div>
+              <div class="text-[11px] text-slate-500 leading-tight truncate">Head of sales</div>
+            </div>
+          </div>
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+        </button>
+
+        <!-- Profile Dropdown Menu -->
+        <div id="profileDropdown" class="hidden absolute bottom-[66px] left-2.5 right-2.5 z-50 bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 anim-modal">
+          <div class="px-2.5 py-2 border-b border-slate-100 mb-1">
+            <div class="text-[12px] font-semibold text-slate-900">Sarah Nguyen</div>
+            <div class="text-[11px] text-slate-500">sarah@heroescrm.io</div>
+          </div>
+          <button type="button" onclick="openQuotaModal(); closeAllDropdowns();" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] text-slate-700 hover:bg-slate-50">
+            <i data-lucide="target" class="w-3.5 h-3.5 text-brand-600"></i>
+            <span>Atur Target Q4</span>
+          </button>
+          <button type="button" onclick="exportAllDataJSON(); closeAllDropdowns();" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] text-slate-700 hover:bg-slate-50">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span>Ekspor Backup JSON</span>
+          </button>
+          <button type="button" onclick="openConfirmResetModal(); closeAllDropdowns();" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] text-rose-600 hover:bg-rose-50">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Data Default</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-white">
+
+      <!-- STICKY TOPBAR (52px) -->
+      <header class="h-[52px] sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 px-4 lg:px-6 flex items-center justify-between gap-3 shrink-0">
+        <!-- Left: Hamburger + Breadcrumb -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900" title="Buka Menu">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <div id="topbarBreadcrumb" class="flex items-center gap-1.5 text-[13px] truncate">
+            <span class="text-slate-400 font-medium">Pipeline</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
+            <span class="text-slate-900 font-semibold">Deals</span>
+          </div>
+        </div>
+
+        <!-- Right: Global Search, Notification Bell, Q4 Pill, Primary CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+
+          <!-- Global Search Input -->
+          <div class="relative hidden sm:block">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search or jump to..." autocomplete="off"
+              class="w-44 md:w-64 pl-8 pr-12 py-1.5 text-[12.5px] bg-slate-100/85 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 rounded-lg outline-none transition-all text-slate-800 placeholder:text-slate-400" />
+            <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 pointer-events-none">
+              <kbd class="px-1 py-0.5 text-[10px] font-medium text-slate-400 bg-white border border-slate-200 rounded shadow-2xs">⌘</kbd>
+              <kbd class="px-1 py-0.5 text-[10px] font-medium text-slate-400 bg-white border border-slate-200 rounded shadow-2xs">K</kbd>
+            </div>
+            <!-- Global Search Dropdown Results -->
+            <div id="globalSearchDropdown" class="hidden absolute right-0 top-[40px] w-[360px] max-h-[380px] overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-2xl p-1.5 z-50 anim-modal"></div>
+          </div>
+
+          <!-- Mobile Search Icon -->
+          <button type="button" onclick="openMobileSearchModal()" class="sm:hidden w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50" title="Cari">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button id="notifBellBtn" type="button" onclick="toggleDropdown('notifDropdown')" class="relative w-8 h-8 rounded-lg border border-slate-200/90 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors" title="Notifikasi">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notifUnreadDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+            </button>
+
+            <!-- Notification Dropdown Panel -->
+            <div id="notifDropdown" class="hidden absolute right-0 top-[42px] w-[340px] max-w-[92vw] bg-white border border-slate-200 rounded-xl shadow-2xl z-50 overflow-hidden anim-modal">
+              <div class="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <div class="flex items-center gap-2">
+                  <span class="text-[12.5px] font-semibold text-slate-900">Notifikasi</span>
+                  <span id="notifCountPill" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-brand-100 text-brand-700">3 baru</span>
+                </div>
+                <button type="button" onclick="markAllNotificationsRead()" class="text-[11px] font-medium text-brand-600 hover:text-brand-700">Tandai semua dibaca</button>
+              </div>
+              <div id="notifListContainer" class="max-h-[300px] overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
+          <!-- Q4 Status Pill -->
+          <button type="button" onclick="navigateTo('forecast')" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50/90 border border-emerald-200/80 hover:bg-emerald-100/70 text-[12px] font-medium text-emerald-700 transition-colors" title="Lihat Q4 Forecast">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="tabular-nums">Q4 · 66 days left</span>
+          </button>
+
+          <!-- Primary CTA Button -->
+          <button id="primaryCtaBtn" type="button" onclick="handlePrimaryCta()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-[12.5px] font-medium shadow-xs shadow-brand-600/20 transition-all">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span id="primaryCtaLabel">New deal</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- INDEPENDENT SCROLLABLE MAIN CONTENT -->
+      <main id="mainContent" class="flex-1 overflow-y-auto bg-white"></main>
+
+    </div>
+  </div>
+
+  <!-- FLOATING BULK ACTION BAR -->
+  <div id="bulkActionBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700/80 flex items-center gap-3 anim-fade-up">
+    <div class="flex items-center gap-2 text-[12.5px] font-medium">
+      <span id="bulkSelectedCount" class="px-2 py-0.5 rounded-md bg-brand-600 text-white font-semibold tabular-nums">0</span>
+      <span>item terpilih</span>
+    </div>
+    <div class="h-4 w-px bg-slate-700"></div>
+    <div id="bulkActionButtons" class="flex items-center gap-2"></div>
+    <button type="button" onclick="clearBulkSelection()" class="ml-1 p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800" title="Batal pilih">
+      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+    </button>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="detailDrawerOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-[1px] flex justify-end anim-fade" onclick="if(event.target===this) closeDetailDrawer()">
+    <div id="detailDrawerPanel" class="w-full max-w-[480px] bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col anim-drawer">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div id="drawerHeaderTitle" class="min-w-0"></div>
+        <button type="button" onclick="closeDetailDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" title="Tutup (Esc)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+      <div id="drawerFooter" class="px-5 py-3.5 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- CRUD FORM MODAL -->
+  <div id="crudModalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-[1px] flex items-center justify-center p-4 anim-fade" onclick="if(event.target===this) closeCrudModal()">
+    <div class="w-full max-w-[540px] max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden anim-modal">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 id="crudModalTitle" class="text-[15px] font-bold text-slate-900">Modal</h3>
+          <p id="crudModalSubtitle" class="text-[12px] text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeCrudModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" title="Tutup (Esc)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="crudModalForm" class="flex-1 overflow-y-auto p-5 space-y-4" novalidate></form>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50/70 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="closeCrudModal()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-medium text-slate-700 transition-colors">Batal</button>
+        <button id="crudModalSubmitBtn" type="button" onclick="submitCrudModal()" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[12.5px] font-medium shadow-xs transition-colors">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE / RESET MODAL -->
+  <div id="confirmModalOverlay" class="hidden fixed inset-0 z-[60] bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4 anim-fade" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="w-full max-w-[400px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 anim-modal">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center shrink-0 text-rose-600">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <h4 id="confirmModalTitle" class="text-[14.5px] font-bold text-slate-900">Konfirmasi Hapus</h4>
+          <p id="confirmModalMessage" class="text-[12.5px] text-slate-500 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[12.5px] font-medium text-slate-700">Batal</button>
+        <button id="confirmModalActionBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[12.5px] font-medium">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INLINE STAGE QUICK-PICKER POPOVER -->
+  <div id="stagePickerPopover" class="hidden fixed z-50 w-44 bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 anim-modal"></div>
+
+  <!-- FLOATING MICRO TOOLTIP -->
+  <div id="floatingTooltip" class="hidden fixed z-[70] bg-slate-900 text-white text-[11.5px] px-2.5 py-1.5 rounded-lg shadow-xl max-w-[240px]"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

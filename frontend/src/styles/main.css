@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html, body {
+  font-family: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Custom slim scrollbar matching Royal Indigo & Slate palette */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #4F46E5; }
+
+/* Crisp SaaS animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.anim-fade-up { animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-fade { animation: fadeIn 0.2s ease both; }
+.anim-drawer { animation: slideInRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-modal { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Stage segmented block micro-interaction */
+.stage-block {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.16s ease, box-shadow 0.16s ease;
+}
+.stage-block:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.22);
+  z-index: 10;
+}
+
+/* Table row hover */
+.crm-row { transition: background-color 0.12s ease; }
+.crm-row:hover { background-color: #F8FAFC; }
+.crm-row.row-selected { background-color: #EEF2FF; }
+
+/* Micro tooltip */
+#floatingTooltip {
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+/* Active sidebar item */
+.nav-active {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.9);
+}
+
+/* Custom checkbox */
+input[type="checkbox"].crm-check {
+  accent-color: #4F46E5;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+  .anim-fade-up, .anim-fade, .anim-drawer, .anim-modal, .animate-pulse { animation: none; }
+  .stage-block, #appSidebar, #floatingTooltip { transition: none; }
+}
