@@ -1,6 +1,6 @@
 # Heroes Revenue & Sales Pipeline CRM
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template frontend CRM untuk melihat pipeline penjualan, mengelola deal, dan memantau proyeksi pendapatan. Demo dapat digunakan tanpa akun atau backend.
 
